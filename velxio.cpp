@@ -9,8 +9,8 @@
 // WiFi
 // =====================================================
 
-const char* WIFI_SSID = "Basweshvar Bhavan_A2";
-const char* WIFI_PASSWORD = "Net@8055";
+const char* WIFI_SSID = "shiv";
+const char* WIFI_PASSWORD = "00000000";
 
 // PC LAN address running the FastAPI backend. Use ipconfig to update this
 // value if the router assigns the PC a different address in the future.

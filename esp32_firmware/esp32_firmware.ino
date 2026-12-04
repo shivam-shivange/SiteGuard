@@ -19,9 +19,9 @@ const char* WIFI_SSID     = "Basweshvar Bhavan_A2";
 const char* WIFI_PASSWORD = "Net@8055";
 
 // Your laptop's LAN IP address running SiteGuard
-// (Auto-detected IP: 192.168.0.101, port: 8000)
-const char* SERVER_FRAME_URL     = "http://192.168.0.101:8000/api/camera/frame";
-const char* SERVER_HEARTBEAT_URL = "http://192.168.0.101:8000/api/camera/heartbeat";
+// (Auto-detected IP: 192.168.0.102, port: 8000)
+const char* SERVER_FRAME_URL     = "http://192.168.0.102:8000/api/camera/frame";
+const char* SERVER_HEARTBEAT_URL = "http://192.168.0.102:8000/api/camera/heartbeat";
 
 // Camera identification metadata
 const char* CAMERA_ID       = "CAM-01";
@@ -182,7 +182,9 @@ bool initCamera() {
 void connectToWiFi() {
     if (WiFi.status() == WL_CONNECTED) return;
 
-    Serial.printf("[WiFi] Connecting to %s ", WIFI_SSID);
+    Serial.printf("\n[WiFi] Connecting to %s ", WIFI_SSID);
+    WiFi.disconnect(true);
+    delay(300);
     WiFi.mode(WIFI_STA);
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
