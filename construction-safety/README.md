@@ -54,13 +54,23 @@ construction-safety/
 
 ## 🚀 Quick Start
 
-### 1. Installation
+### 1. Installation & Dependencies
 
-Activate your virtual environment and install requirements:
+Activate your virtual environment and install Python dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
+
+**Dependency List:**
+- **Python 3.11+** (tested on Python 3.13)
+- **Backend & API**: `fastapi`, `uvicorn`, `websockets`, `pydantic`, `python-multipart`
+- **Vision, Tracking & System**: `numpy`, `opencv-python`, `ultralytics` (pulls PyTorch/TorchVision), `scipy`, `lap`, `psutil`
+- **ESP32-CAM Serial Watcher**: `pyserial`
+- **Testing**: `pytest`, `httpx`
+- **Presentation Tools (optional)**: `python-pptx`
+- **Model Weights (not in Git)**: Place `yolov8n_v1_best.pt` (or `yolov8n_v1_best.onnx`) in `construction-safety/`
+- **ESP32-CAM Flashing (optional, hardware only)**: Arduino IDE with the `esp32:esp32` board package (`esp32:esp32:esp32cam`) for `esp32_firmware/flash_firmware.ps1`
 
 ### 2. Start Server
 

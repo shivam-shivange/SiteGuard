@@ -24,7 +24,7 @@ $flashScript = Join-Path $root "esp32_firmware\flash_firmware.ps1"
 $watcher     = Join-Path $root "esp32_firmware\reset_and_watch.py"
 $serverPort  = if ($env:SITEGUARD_PORT) { [int]$env:SITEGUARD_PORT } else { 8000 }
 $localhostUrl = "http://localhost:$serverPort"
-$healthUrl   = "$localhostUrl/api/system/health"
+$healthUrl   = "http://127.0.0.1:$serverPort/api/system/health"
 
 function Escape-CString([string]$Value) {
     return $Value.Replace('\', '\\').Replace('"', '\"')
@@ -224,7 +224,8 @@ if (Get-NetTCPConnection -LocalPort $serverPort -State Listen -ErrorAction Silen
 } else {
     Start-Process powershell -ArgumentList "-NoExit", "-File", "`"$(Join-Path $serverDir 'start_server.ps1')`"" -WorkingDirectory $serverDir
     $ready = $false
-    for ($i = 0; $i -lt 60 -and -not $ready; $i++) {
+    $deadline = (Get-Date).AddSeconds(60)
+    while ((Get-Date) -lt $deadline -and -not $ready) {
         Start-Sleep -Seconds 1
         try { $ready = (Invoke-RestMethod $healthUrl -TimeoutSec 2).status -eq "healthy" } catch {}
     }
